@@ -1,9 +1,17 @@
 func maxDistinct(s string) int {
-	m := make(map[byte]bool)
+	letters := make([]int, 26)
 
-	for _, v := range []byte(s) {
-		m[v] = true
+	for _, r := range s {
+		letters[r-'a'] += 1
 	}
 
-	return len(m)
+	t := 0
+
+	for _, letter := range letters {
+		if letter > 0 {
+			t += 1
+		}
+	}
+
+	return t
 }
